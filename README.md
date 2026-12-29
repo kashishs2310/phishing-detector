@@ -64,7 +64,7 @@ python detector.py
 ```
 phishing-detector/
 ├── data/
-│   └── phishing.csv
+│   └── dataset.csv
 ├── explore.ipynb          # data exploration + model training
 ├── detector.py            # CLI tool for real-time URL checking
 ├── phishing_model.pkl     # trained model
