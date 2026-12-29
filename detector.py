@@ -28,8 +28,11 @@ def extract_features(url):
     features['URLURL_Length'] = 1 if length < 54 else (0 if length <= 75 else -1)
 
     # Shortining_Service
-    shorteners = ['bit.ly', 'tinyurl', 'goo.gl', 't.co', 'ow.ly']
-    features['Shortining_Service'] = -1 if any(s in url for s in shorteners) else 1
+        shorteners = ['bit.ly', 'tinyurl.com', 'goo.gl', 't.co', 'ow.ly']
+    host = parsed.hostname or ""
+    features['Shortining_Service'] = -1 if any(
+        host == s or host.endswith('.' + s) for s in shorteners
+    ) else 1
 
     # having_At_Symbol
     features['having_At_Symbol'] = -1 if '@' in url else 1
